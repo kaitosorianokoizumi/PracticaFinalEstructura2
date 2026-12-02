@@ -16,7 +16,7 @@ STBTNBGCLR      EQU     $00FFFFFF
 STBTNBDCLR      EQU     $00C0C0C0
 STBTNTXTCLR     EQU     $00000000
 
-; TAMAÑO Y COORDENADAS
+; TAMANO Y COORDENADAS
 STBTNWIDTH      EQU     100
 STBTNHEIGH      EQU     50
 STBTNX1         EQU     (SCRWIDTH-STBTNWIDTH)/2   
@@ -40,6 +40,8 @@ TECLA_IZQ       EQU     'A'             ; Codigo ASCII mover izquierda
 TECLA_DER       EQU     'D'             ; Codigo ASCII mover derecha
 TECLA_ARR       EQU     'W'             ; Codigo ASCII mover arriba
 TECLA_ABA       EQU     'S'             ; Codigo ASCII mover abajo
+
+
 
 *~Font name~Courier New~
 *~Font size~10~

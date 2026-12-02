@@ -49,6 +49,78 @@ SCRINIT
             RTS
 ; ----------------------------------------------------------
 
+; ----------------------------------------------------------
+DETECTKB
+; DETECTA LOS INPUTS DEL TECLADO
+; INPUT    : NADA
+; OUTPUT   : 
+;           BIT 0 D7: W PULSADO
+;           BIT 1 D7: A PULSADO
+;           BIT 2 D7: S PULSADO
+;           BIT 3 D7: D PULSADO
+; MODIFICA : NADA
+; ----------------------------------------------------------
+
+            MOVEM.L D0-D1, -(A7)
+            
+            ; Comprobar tecla W
+            MOVE.B  #19, D0                 ; Tarea 19: consultar estado de tecla
+            MOVE.L  #TECLA_ARR, D1          ; Tecla a comprobar
+            TRAP    #15
+            BTST.L  #0, D1                  ; Bit 0 = 1 significa tecla pulsada
+            BEQ     .W_NOT_PRESSED
+            BSET    #0, D7                  ; Bit 0 D7 = 1 si W se ha detectado
+            BRA     .DETECT_A
+.W_NOT_PRESSED
+            BCLR    #0, D7
+            
+            
+.DETECT_A
+            ; Comprobar tecla A
+            MOVE.B  #19, D0                 ; Tarea 19: consultar estado de tecla
+            MOVE.L  #TECLA_IZQ, D1          ; Tecla a comprobar
+            TRAP    #15
+            BTST.L  #0, D1                  ; Bit 0 = 1 significa tecla pulsada
+            BEQ     .A_NOT_PRESSED
+            BSET    #1, D7                  ; Bit 1 D7 = 1 si W se ha detectado
+            BRA     .DETECT_S
+.A_NOT_PRESSED
+            BCLR    #1, D7
+            
+            
+.DETECT_S   
+            ; Comprobar tecla A
+            MOVE.B  #19, D0                 ; Tarea 19: consultar estado de tecla
+            MOVE.L  #TECLA_ABA, D1          ; Tecla a comprobar
+            TRAP    #15
+            BTST.L  #0, D1                  ; Bit 0 = 1 significa tecla pulsada
+            BEQ     .S_NOT_PRESSED
+            BSET    #2, D7                  ; Bit 2 D7 = 1 si W se ha detectado
+            BRA     .DETECT_D
+.D_NOT_PRESSED
+            BCLR    #2, D7
+            
+            
+.DETECT_D
+            ; Comprobar tecla D
+            MOVE.B  #19, D0                 ; Tarea 19: consultar estado de tecla
+            MOVE.L  #TECLA_DER, D1          ; Tecla a comprobar
+            TRAP    #15
+            BTST.L  #0, D7                  ; Bit 0 = 1 significa tecla pulsada
+            BEQ     .D_NOT_PRESSED
+            BSET    #3, D7                  ; Bit 2 D7 = 1 si W se ha detectado
+            BRA     .ENDKB
+.D_NOT_PRESSED
+            BCLR    #3, D1
+.ENDKB
+            
+            MOVEM.L (A7)+, D0-D1
+
+
+
+            
+            
+
 *~Font name~Courier New~
 *~Font size~10~
 *~Tab type~1~
