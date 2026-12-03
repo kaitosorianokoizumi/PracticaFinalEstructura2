@@ -1,10 +1,16 @@
 *-----------------------------------------------------------
-;SYSTEM CONSTANTS
+;CONSTANTES DEL SISTEMA
 *-----------------------------------------------------------
-;-- SCREEN RELATED CONSTANTS --
+;-- CONSTANTES DE LA PANTALLA --
 
 SCRWIDTH    EQU 800
 SCRHEIGH    EQU 600
+
+;-- CONSTANTES DEL FRAMERATE --
+
+FPS         EQU 60
+WAITTIME    EQU 100/FPS
+
 
 
 

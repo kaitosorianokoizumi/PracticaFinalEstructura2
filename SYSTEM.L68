@@ -1,0 +1,161 @@
+0000124C Starting Address
+Assembler used: EASy68K Editor/Assembler v5.16.01
+Created On: 03/12/2026 18:17:57
+
+00000000                             1  *-----------------------------------------------------------
+00000000                             2  ; SYSTEM
+00000000                             3  *-----------------------------------------------------------
+00000000                             4  
+00000000                             5  ; ----------------------------------------------------------
+00000000                             6  SYSINIT
+00000000                             7  ; INICIALIZA EL SISTEMA
+00000000                             8  ; INPUT    : NADA
+00000000                             9  ; OUTPUT   : NADA
+00000000                            10  ; MODIFICA : NADA
+00000000                            11  ; ----------------------------------------------------------
+00000000                            12  
+00000000  4EB9 00000008             13              JSR SCRINIT
+00000006                            14              
+00000006  4E75                      15              RTS
+00000008                            16              
+00000008                            17  ; ----------------------------------------------------------            
+00000008                            18  SCRINIT
+00000008                            19  ; INICIALIZAR PANTALLA. PONER LA RESOLUCION CORRECTA, 
+00000008                            20  ; EL MODO VENTANA, LIMPIAR LA PANTALLA E INICIALIZAR
+00000008                            21  ; EL DOBLE BUFFER
+00000008                            22  ; INPUT     : NADA
+00000008                            23  ; OUTPUT    : NADA
+00000008                            24  ; MODIFICA  : NADA
+00000008                            25  ; ----------------------------------------------------------   
+00000008                            26              
+00000008  48E7 C000                 27              MOVEM.L D0-D1, -(A7)
+0000000C                            28              
+0000000C                            29              ; RESOLUCION
+0000000C  103C 0021                 30              MOVE.B #33, D0
+Line 31 ERROR: Invalid syntax
+00000010                            31              MOVE.L #SCRWIDTH<<16|SCRHEIGH, D1
+00000010  4E4F                      32              TRAP #15
+00000012                            33              
+00000012                            34              ; MODO VENTANA
+00000012  7201                      35              MOVE.L #1, D1
+00000014  4E4F                      36              TRAP #15
+00000016                            37              
+00000016                            38              ; LIMPIAR
+00000016  103C 000B                 39              MOVE.B #11, D0
+0000001A  323C FF00                 40              MOVE.W #$FF00, D1
+0000001E  4E4F                      41              TRAP #15
+00000020                            42              
+00000020                            43              ; INICIALIZAR EL DOBLE BUFFER
+00000020  103C 005C                 44              MOVE.B #92, D0
+00000024  123C 0011                 45              MOVE.B #17, D1
+00000028  4E4F                      46              TRAP #15
+0000002A                            47                          
+0000002A  4CDF 0003                 48              MOVEM.L (A7)+,D0-D1
+0000002E  4E75                      49              RTS
+00000030                            50  ; ----------------------------------------------------------
+00000030                            51  
+00000030                            52  ; ----------------------------------------------------------
+Line 53 ERROR: Symbol value differs between first and second pass
+00000030                            53  DETECTKB
+00000030                            54  ; DETECTA LOS INPUTS DEL TECLADO
+00000030                            55  ; INPUT    : NADA
+00000030                            56  ; OUTPUT   : 
+00000030                            57  ;           BIT 0 D7: W PULSADO
+00000030                            58  ;           BIT 1 D7: A PULSADO
+00000030                            59  ;           BIT 2 D7: S PULSADO
+00000030                            60  ;           BIT 3 D7: D PULSADO
+00000030                            61  ; MODIFICA : NADA
+00000030                            62  ; ----------------------------------------------------------
+00000030                            63  
+00000030  48E7 C000                 64              MOVEM.L D0-D1, -(A7)
+00000034                            65              
+00000034                            66              ; Comprobar tecla W
+00000034  103C 0013                 67              MOVE.B  #19, D0                 ; Tarea 19: consultar estado de tecla
+Line 68 ERROR: Undefined symbol
+00000038  223C 004DBD16             68              MOVE.L  #TECLA_ARR, D1          ; Tecla a comprobar
+0000003E  4E4F                      69              TRAP    #15
+00000040  0801 0000                 70              BTST.L  #0, D1                  ; Bit 0 = 1 significa tecla pulsada
+00000044  6700 0010                 71              BEQ     .W_NOT_PRESSED
+00000048  08C7 0000                 72              BSET    #0, D7                  ; Bit 0 D7 = 1 si W se ha detectado
+0000004C  6000 000C                 73              BRA     .DETECT_A
+Line 74 ERROR: Symbol value differs between first and second pass
+00000050                            74  .W_NOT_PRESSED
+00000050  0887 0000                 75              BCLR    #0, D7
+00000054                            76              
+00000054                            77              
+Line 78 ERROR: Symbol value differs between first and second pass
+00000054                            78  .DETECT_A
+00000054                            79              ; Comprobar tecla A
+00000054  103C 0013                 80              MOVE.B  #19, D0                 ; Tarea 19: consultar estado de tecla
+Line 81 ERROR: Undefined symbol
+00000058  223C 004DBD16             81              MOVE.L  #TECLA_IZQ, D1          ; Tecla a comprobar
+0000005E  4E4F                      82              TRAP    #15
+00000060  0801 0000                 83              BTST.L  #0, D1                  ; Bit 0 = 1 significa tecla pulsada
+00000064  6700 0010                 84              BEQ     .A_NOT_PRESSED
+00000068  08C7 0001                 85              BSET    #1, D7                  ; Bit 1 D7 = 1 si W se ha detectado
+0000006C  6000 000C                 86              BRA     .DETECT_S
+Line 87 ERROR: Symbol value differs between first and second pass
+00000070                            87  .A_NOT_PRESSED
+00000070  0887 0001                 88              BCLR    #1, D7
+00000074                            89              
+00000074                            90              
+Line 91 ERROR: Symbol value differs between first and second pass
+00000074                            91  .DETECT_S   
+00000074                            92              ; Comprobar tecla A
+00000074  103C 0013                 93              MOVE.B  #19, D0                 ; Tarea 19: consultar estado de tecla
+Line 94 ERROR: Undefined symbol
+00000078  223C 004DBD16             94              MOVE.L  #TECLA_ABA, D1          ; Tecla a comprobar
+0000007E  4E4F                      95              TRAP    #15
+00000080  0801 0000                 96              BTST.L  #0, D1                  ; Bit 0 = 1 significa tecla pulsada
+Line 97 ERROR: Undefined symbol
+00000084  6700 BC90                 97              BEQ     .S_NOT_PRESSED
+00000088  08C7 0002                 98              BSET    #2, D7                  ; Bit 2 D7 = 1 si W se ha detectado
+0000008C  6000 000C                 99              BRA     .DETECT_D
+Line 100 ERROR: Symbol value differs between first and second pass
+00000090                           100  .D_NOT_PRESSED
+00000090  0887 0002                101              BCLR    #2, D7
+00000094                           102              
+00000094                           103              
+Line 104 ERROR: Symbol value differs between first and second pass
+00000094                           104  .DETECT_D
+00000094                           105              ; Comprobar tecla D
+00000094  103C 0013                106              MOVE.B  #19, D0                 ; Tarea 19: consultar estado de tecla
+Line 107 ERROR: Undefined symbol
+00000098  223C 004DBD16            107              MOVE.L  #TECLA_DER, D1          ; Tecla a comprobar
+0000009E  4E4F                     108              TRAP    #15
+000000A0  0807 0000                109              BTST.L  #0, D7                  ; Bit 0 = 1 significa tecla pulsada
+000000A4  67F0                     110              BEQ     .D_NOT_PRESSED
+000000A6  08C7 0003                111              BSET    #3, D7                  ; Bit 2 D7 = 1 si W se ha detectado
+000000AA  6000 000C                112              BRA     .ENDKB
+Line 113 ERROR: Symbol defined more than once
+000000AE                           113  .D_NOT_PRESSED
+000000AE  0881 0003                114              BCLR    #3, D1
+Line 115 ERROR: Symbol value differs between first and second pass
+000000B2                           115  .ENDKB
+000000B2                           116              
+000000B2  4CDF 0003                117              MOVEM.L (A7)+, D0-D1
+000000B6                           118  
+000000B6                           119  
+000000B6                           120  
+000000B6                           121              
+000000B6                           122              
+000000B6                           123  
+Line 124 WARNING: END directive missing, starting address not set
+
+15 errors detected
+1 warning generated
+
+
+SYMBOL TABLE INFORMATION
+Symbol-name         Value
+-------------------------
+DETECTKB            36
+DETECTKB:A_NOT_PRESSED  76
+DETECTKB:DETECT_A   5A
+DETECTKB:DETECT_D   9A
+DETECTKB:DETECT_S   7A
+DETECTKB:D_NOT_PRESSED  96
+DETECTKB:ENDKB      B8
+DETECTKB:W_NOT_PRESSED  56
+SCRINIT             8
+SYSINIT             0

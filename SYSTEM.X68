@@ -97,7 +97,7 @@ DETECTKB
             BEQ     .S_NOT_PRESSED
             BSET    #2, D7                  ; Bit 2 D7 = 1 si W se ha detectado
             BRA     .DETECT_D
-.D_NOT_PRESSED
+.S_NOT_PRESSED
             BCLR    #2, D7
             
             
@@ -120,6 +120,7 @@ DETECTKB
 
             
             
+
 
 *~Font name~Courier New~
 *~Font size~10~

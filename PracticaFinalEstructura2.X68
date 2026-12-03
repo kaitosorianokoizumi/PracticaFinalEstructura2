@@ -61,14 +61,19 @@ FIN_PRUEBA_CUADRO:
     MOVE.B  #87, D0
     TRAP    #15
 
-    ; Volcar buffer oculto a pantalla
+    ; Esperar antes del siguiente frame para conseguir los FPS indicados
+    MOVE.B  #23, D0
     MOVE.B  #94, D0
+    MOVE.B  #WAITIME, D1
+    TRAP    #15
+    ; Volcar buffer oculto a pantalla
     TRAP    #15
 
     BRA     BUCLE_PRINCIPAL
 
     SIMHALT
     END     START
+
 
 *~Font name~Courier New~
 *~Font size~10~

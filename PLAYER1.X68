@@ -125,6 +125,7 @@ DIBUJAR_CUBO
             MOVEM.L (A7)+, D0-D4            ; Restaurar registros
             RTS
 
+
 *~Font name~Courier New~
 *~Font size~10~
 *~Tab type~1~
