@@ -1,6 +1,6 @@
-0000124E Starting Address
+00001216 Starting Address
 Assembler used: EASy68K Editor/Assembler v5.16.01
-Created On: 03/12/2026 18:30:32
+Created On: 05/12/2026 12:48:59
 
 00000000                             1  *-----------------------------------------------------------
 00000000                             2  ; Title      :
@@ -22,490 +22,491 @@ Created On: 03/12/2026 18:30:32
 00001000  =0000003C                 18  FPS         EQU 60
 00001000  =00000001                 19  WAITTIME    EQU 100/FPS
 00001000                            20  
-00001000                            21  
+00001000                            21  ;-- CONSTANTES DEL TECLADO --
 00001000                            22  
-00001000                            23  
-00001000                            24  
-00001000                            25  -------------------- end include --------------------
-00001000                            26      INCLUDE "CONST.X68"
-00001000                            27  ; CONSTANTES DEL JUEGO
-00001000                            28  
-00001000                            29  ; ----------------------------------------------------------
-00001000                            30  ; CONSTANTES RELACIONADAS A BOTONES
-00001000                            31  ; ----------------------------------------------------------
-00001000                            32  
-00001000  =00000008                 33  CHARWIDTH       EQU     8
-00001000  =00000010                 34  CHARHEIGH       EQU     16
-00001000                            35  
-00001000                            36  ; START
+00001000                            23  ; Codigos ASCII de las teclas necesarias
+00001000                            24               
+00001000  =00000057                 25  KEYW            EQU     'W'
+00001000  =00000041                 26  KEYA            EQU     'A'       
+00001000  =00000053                 27  KEYS            EQU     'S'            
+00001000  =00000044                 28  KEYD            EQU     'D'
+00001000                            29  
+00001000                            30  ; Bits de KBVAL en los que se guarda cada tecla
+00001000                            31  
+00001000  =00000003                 32  BITKEYW         EQU     3
+00001000  =00000002                 33  BITKEYA         EQU     2
+00001000  =00000001                 34  BITKEYS         EQU     1
+00001000  =00000000                 35  BITKEYD         EQU     0             
+00001000                            36  
 00001000                            37  
-00001000                            38  ; COLORES DEL FONDO Y DEL TEXTO
-00001000  =00FFFFFF                 39  STBTNBGCLR      EQU     $00FFFFFF
-00001000  =00C0C0C0                 40  STBTNBDCLR      EQU     $00C0C0C0
-00001000  =00000000                 41  STBTNTXTCLR     EQU     $00000000
+00001000                            38  
+00001000                            39  
+00001000                            40  
+00001000                            41  
 00001000                            42  
-00001000                            43  ; TAMANO Y COORDENADAS
-00001000  =00000064                 44  STBTNWIDTH      EQU     100
-00001000  =00000032                 45  STBTNHEIGH      EQU     50
-00001000  =0000015E                 46  STBTNX1         EQU     (SCRWIDTH-STBTNWIDTH)/2   
-00001000  =00000113                 47  STBTNY1         EQU     (SCRHEIGH-STBTNHEIGH)/2
-00001000  =000001C2                 48  STBTNX2         EQU     (SCRWIDTH+STBTNWIDTH)/2
-00001000  =00000145                 49  STBTNY2         EQU     (SCRHEIGH+STBTNHEIGH)/2
-00001000                            50  
-00001000                            51  ; TEXTO DEL BOTON
-00001000= 53 54 41 52 54 00         52  STBTNTXT        DC.B    'START', 0
-00001006  =00000005                 53  STBTNLEN        EQU     5
-00001006  =00000028                 54  STBTNTXTWIDTH   EQU     CHARWIDTH*STBTNLEN
-00001006                            55  
-00001006                            56  ; ----------------------------------------------------------
-00001006                            57  ; CONSTANTES RELACIONADAS AL PLAYER (CUBO)
-00001006                            58  ; ----------------------------------------------------------
-00001006  =00000032                 59  ANCHO_CUBO      EQU     50              ; Ancho del cubo en pixeles
-00001006  =0000005A                 60  ALTO_CUBO       EQU     90              ; Alto del cubo en pixeles
-00001006  =00000001                 61  VELOCIDAD_CUBO  EQU     1               ; Desplazamiento en pixeles por ciclo
-00001006                            62  
-00001006  =00000041                 63  TECLA_IZQ       EQU     'A'             ; Codigo ASCII mover izquierda
-00001006  =00000044                 64  TECLA_DER       EQU     'D'             ; Codigo ASCII mover derecha
-00001006  =00000057                 65  TECLA_ARR       EQU     'W'             ; Codigo ASCII mover arriba
-00001006  =00000053                 66  TECLA_ABA       EQU     'S'             ; Codigo ASCII mover abajo
-00001006                            67  
-00001006                            68  
-00001006                            69  
-00001006                            70  
-00001006                            71  -------------------- end include --------------------
-00001006                            72      INCLUDE "SYSTEM.X68"
-00001006                            73  ; SYSTEM
+00001000                            43  
+00001000                            44  -------------------- end include --------------------
+00001000                            45      INCLUDE "CONST.X68"
+00001000                            46  ; CONSTANTES DEL JUEGO
+00001000                            47  
+00001000                            48  ; ----------------------------------------------------------
+00001000                            49  ; CONSTANTES RELACIONADAS A BOTONES
+00001000                            50  ; ----------------------------------------------------------
+00001000                            51  
+00001000  =00000008                 52  CHARWIDTH       EQU     8
+00001000  =00000010                 53  CHARHEIGH       EQU     16
+00001000                            54  
+00001000                            55  ; START
+00001000                            56  
+00001000                            57  ; COLORES DEL FONDO Y DEL TEXTO
+00001000  =00FFFFFF                 58  STBTNBGCLR      EQU     $00FFFFFF
+00001000  =00C0C0C0                 59  STBTNBDCLR      EQU     $00C0C0C0
+00001000  =00000000                 60  STBTNTXTCLR     EQU     $00000000
+00001000                            61  
+00001000                            62  ; TAMANO Y COORDENADAS
+00001000  =00000064                 63  STBTNWIDTH      EQU     100
+00001000  =00000032                 64  STBTNHEIGH      EQU     50
+00001000  =0000015E                 65  STBTNX1         EQU     (SCRWIDTH-STBTNWIDTH)/2   
+00001000  =00000113                 66  STBTNY1         EQU     (SCRHEIGH-STBTNHEIGH)/2
+00001000  =000001C2                 67  STBTNX2         EQU     (SCRWIDTH+STBTNWIDTH)/2
+00001000  =00000145                 68  STBTNY2         EQU     (SCRHEIGH+STBTNHEIGH)/2
+00001000                            69  
+00001000                            70  ; TEXTO DEL BOTON
+00001000= 53 54 41 52 54 00         71  STBTNTXT        DC.B    'START', 0
+00001006  =00000005                 72  STBTNLEN        EQU     5
+00001006  =00000028                 73  STBTNTXTWIDTH   EQU     CHARWIDTH*STBTNLEN
 00001006                            74  
 00001006                            75  ; ----------------------------------------------------------
-00001006                            76  SYSINIT
-00001006                            77  ; INICIALIZA EL SISTEMA
-00001006                            78  ; INPUT    : NADA
-00001006                            79  ; OUTPUT   : NADA
-00001006                            80  ; MODIFICA : NADA
-00001006                            81  ; ----------------------------------------------------------
+00001006                            76  ; CONSTANTES RELACIONADAS AL PLAYER (CUBO)
+00001006                            77  ; ----------------------------------------------------------
+00001006  =00000032                 78  ANCHO_CUBO      EQU     50              ; Ancho del cubo en pixeles
+00001006  =0000005A                 79  ALTO_CUBO       EQU     90              ; Alto del cubo en pixeles
+00001006  =00000005                 80  VELOCIDAD_CUBO  EQU     5               ; Desplazamiento en pixeles por ciclo
+00001006                            81  
 00001006                            82  
-00001006  4EB9 0000100E             83              JSR SCRINIT
-0000100C                            84              
-0000100C  4E75                      85              RTS
-0000100E                            86              
-0000100E                            87  ; ----------------------------------------------------------            
-0000100E                            88  SCRINIT
-0000100E                            89  ; INICIALIZAR PANTALLA. PONER LA RESOLUCION CORRECTA, 
-0000100E                            90  ; EL MODO VENTANA, LIMPIAR LA PANTALLA E INICIALIZAR
-0000100E                            91  ; EL DOBLE BUFFER
-0000100E                            92  ; INPUT     : NADA
-0000100E                            93  ; OUTPUT    : NADA
-0000100E                            94  ; MODIFICA  : NADA
-0000100E                            95  ; ----------------------------------------------------------   
-0000100E                            96              
-0000100E  48E7 C000                 97              MOVEM.L D0-D1, -(A7)
-00001012                            98              
-00001012                            99              ; RESOLUCION
-00001012  103C 0021                100              MOVE.B #33, D0
-00001016  223C 03200258            101              MOVE.L #SCRWIDTH<<16|SCRHEIGH, D1
-0000101C  4E4F                     102              TRAP #15
-0000101E                           103              
-0000101E                           104              ; MODO VENTANA
-0000101E  7201                     105              MOVE.L #1, D1
-00001020  4E4F                     106              TRAP #15
-00001022                           107              
-00001022                           108              ; LIMPIAR
-00001022  103C 000B                109              MOVE.B #11, D0
-00001026  323C FF00                110              MOVE.W #$FF00, D1
-0000102A  4E4F                     111              TRAP #15
-0000102C                           112              
-0000102C                           113              ; INICIALIZAR EL DOBLE BUFFER
-0000102C  103C 005C                114              MOVE.B #92, D0
-00001030  123C 0011                115              MOVE.B #17, D1
-00001034  4E4F                     116              TRAP #15
-00001036                           117                          
-00001036  4CDF 0003                118              MOVEM.L (A7)+,D0-D1
-0000103A  4E75                     119              RTS
-0000103C                           120  ; ----------------------------------------------------------
-0000103C                           121  
-0000103C                           122  ; ----------------------------------------------------------
-0000103C                           123  DETECTKB
-0000103C                           124  ; DETECTA LOS INPUTS DEL TECLADO
-0000103C                           125  ; INPUT    : NADA
-0000103C                           126  ; OUTPUT   : 
-0000103C                           127  ;           BIT 0 D7: W PULSADO
-0000103C                           128  ;           BIT 1 D7: A PULSADO
-0000103C                           129  ;           BIT 2 D7: S PULSADO
-0000103C                           130  ;           BIT 3 D7: D PULSADO
-0000103C                           131  ; MODIFICA : NADA
-0000103C                           132  ; ----------------------------------------------------------
-0000103C                           133  
-0000103C  48E7 C000                134              MOVEM.L D0-D1, -(A7)
-00001040                           135              
-00001040                           136              ; Comprobar tecla W
-00001040  103C 0013                137              MOVE.B  #19, D0                 ; Tarea 19: consultar estado de tecla
-00001044  7257                     138              MOVE.L  #TECLA_ARR, D1          ; Tecla a comprobar
-00001046  4E4F                     139              TRAP    #15
-00001048  0801 0000                140              BTST.L  #0, D1                  ; Bit 0 = 1 significa tecla pulsada
-0000104C  6700 000A                141              BEQ     .W_NOT_PRESSED
-00001050  08C7 0000                142              BSET    #0, D7                  ; Bit 0 D7 = 1 si W se ha detectado
-00001054  6000 0006                143              BRA     .DETECT_A
-00001058                           144  .W_NOT_PRESSED
-00001058  0887 0000                145              BCLR    #0, D7
-0000105C                           146              
-0000105C                           147              
-0000105C                           148  .DETECT_A
-0000105C                           149              ; Comprobar tecla A
-0000105C  103C 0013                150              MOVE.B  #19, D0                 ; Tarea 19: consultar estado de tecla
-00001060  7241                     151              MOVE.L  #TECLA_IZQ, D1          ; Tecla a comprobar
-00001062  4E4F                     152              TRAP    #15
-00001064  0801 0000                153              BTST.L  #0, D1                  ; Bit 0 = 1 significa tecla pulsada
-00001068  6700 000A                154              BEQ     .A_NOT_PRESSED
-0000106C  08C7 0001                155              BSET    #1, D7                  ; Bit 1 D7 = 1 si W se ha detectado
-00001070  6000 0006                156              BRA     .DETECT_S
-00001074                           157  .A_NOT_PRESSED
-00001074  0887 0001                158              BCLR    #1, D7
-00001078                           159              
-00001078                           160              
-00001078                           161  .DETECT_S   
-00001078                           162              ; Comprobar tecla A
-00001078  103C 0013                163              MOVE.B  #19, D0                 ; Tarea 19: consultar estado de tecla
-0000107C  7253                     164              MOVE.L  #TECLA_ABA, D1          ; Tecla a comprobar
-0000107E  4E4F                     165              TRAP    #15
-00001080  0801 0000                166              BTST.L  #0, D1                  ; Bit 0 = 1 significa tecla pulsada
-00001084  6700 000A                167              BEQ     .S_NOT_PRESSED
-00001088  08C7 0002                168              BSET    #2, D7                  ; Bit 2 D7 = 1 si W se ha detectado
-0000108C  6000 0006                169              BRA     .DETECT_D
-00001090                           170  .S_NOT_PRESSED
-00001090  0887 0002                171              BCLR    #2, D7
-00001094                           172              
-00001094                           173              
-00001094                           174  .DETECT_D
-00001094                           175              ; Comprobar tecla D
-00001094  103C 0013                176              MOVE.B  #19, D0                 ; Tarea 19: consultar estado de tecla
-00001098  7244                     177              MOVE.L  #TECLA_DER, D1          ; Tecla a comprobar
-0000109A  4E4F                     178              TRAP    #15
-0000109C  0807 0000                179              BTST.L  #0, D7                  ; Bit 0 = 1 significa tecla pulsada
-000010A0  6700 000A                180              BEQ     .D_NOT_PRESSED
-000010A4  08C7 0003                181              BSET    #3, D7                  ; Bit 2 D7 = 1 si W se ha detectado
-000010A8  6000 0006                182              BRA     .ENDKB
-000010AC                           183  .D_NOT_PRESSED
-000010AC  0881 0003                184              BCLR    #3, D1
-000010B0                           185  .ENDKB
-000010B0                           186              
-000010B0  4CDF 0003                187              MOVEM.L (A7)+, D0-D1
-000010B4                           188  
-000010B4                           189  
-000010B4                           190  
-000010B4                           191              
-000010B4                           192              
-000010B4                           193  
-000010B4                           194  
-000010B4                           195  -------------------- end include --------------------
-000010B4                           196      INCLUDE "SYSVAR.X68"
-000010B4                           197  ;SYSTEM VARIABLES
-000010B4                           198  
-000010B4                           199  
-000010B4                           200  -------------------- end include --------------------
-000010B4                           201      INCLUDE "VARS.X68"
-000010B4                           202  ;VARIABLES
-000010B4                           203  
-000010B4                           204  ;PLAYER 1 VARIABLES
-000010B4                           205  P1X         DS.W    1
-000010B6                           206  P1Y         DS.W    1
-000010B8                           207  
-000010B8                           208  
-000010B8                           209  ;PLAYER 2 VARIABLES
-000010B8                           210  P2X         DS.W    1
-000010BA                           211  P2Y         DS.W    1
-000010BC                           212  
-000010BC                           213  ;CUBO VARIABLE
-000010BC                           214  POS_X           DS.W    1               ; Coordenada X actual del cubo
-000010BE                           215  POS_Y           DS.W    1               ; Coordenada Y actual del cubo
-000010C0                           216  
-000010C0                           217  -------------------- end include --------------------
-000010C0                           218      INCLUDE "STARTBUTTON.X68"
-000010C0                           219  ; START BUTTON
-000010C0                           220  
-000010C0                           221  ; ----------------------------------------------------------
-000010C0                           222  STBTNPLOT
-000010C0                           223  ; PINTA EL BOTON DE START
-000010C0                           224  ; INPUT    : NADA
-000010C0                           225  ; OUTPUT   : NADA
-000010C0                           226  ; MODIFICA : NADA
-000010C0                           227  ; ----------------------------------------------------------
-000010C0                           228  
-000010C0  48E7 F840                229          MOVEM.L D0-D4/A1, -(A7)
-000010C4                           230          
-000010C4                           231  ; COLOR DE FONDO
-000010C4  223C 00FFFFFF            232          MOVE.L  #STBTNBGCLR, D1
-000010CA  103C 0051                233          MOVE.B  #81, D0
-000010CE  4E4F                     234          TRAP    #15
-000010D0                           235  ; COLOR DEL BORDE
-000010D0  223C 00C0C0C0            236          MOVE.L  #STBTNBDCLR, D1
-000010D6  103C 0050                237          MOVE.B  #80, D0
-000010DA  4E4F                     238          TRAP    #15
-000010DC                           239  ; COLOR DEL TEXTO
-000010DC  7200                     240          MOVE.L  #STBTNTXTCLR, D1
-000010DE  103C 0015                241          MOVE.B  #21, D0
-000010E2  4E4F                     242          TRAP    #15
-000010E4                           243  ; PINTAR EL RECTANGULO DEL BOTON
-000010E4  323C 015E                244          MOVE.W  #STBTNX1, D1
-000010E8  343C 0113                245          MOVE.W  #STBTNY1, D2
-000010EC  363C 01C2                246          MOVE.W  #STBTNX2, D3
-000010F0  383C 0145                247          MOVE.W  #STBTNY2, D4
-000010F4  103C 0057                248          MOVE.B  #87, D0
-000010F8  4E4F                     249          TRAP    #15
-000010FA                           250         
-000010FA                           251  ; PINTAR TEXTO
-000010FA  43F8 1000                252          LEA     STBTNTXT, A1
-000010FE                           253          ; CENTRAR EL TEXTO EN EL RECTANGULO
-000010FE  323C 017C                254          MOVE.W  #STBTNX1+(STBTNWIDTH-STBTNTXTWIDTH)/2, D1
-00001102  343C 0124                255          MOVE.W  #STBTNY1+(STBTNHEIGH-CHARHEIGH)/2, D2
-00001106  103C 005F                256          MOVE.B  #95, D0
-0000110A  4E4F                     257          TRAP    #15
-0000110C                           258          
-0000110C  4CDF 021F                259          MOVEM.L (A7)+,D0-D4/A1
-00001110  4E75                     260          RTS
-00001112                           261              
-00001112                           262  ; ----------------------------------------------------------
-00001112                           263  STBTNCLICK
-00001112                           264  ; COMPRUEBA SI EL BOTON START HA SIDO PULSADO
-00001112                           265  ; INPUT    : NADA
-00001112                           266  ; OUTPUT   : D0 = 0 SI NO ESTA PULSADO, D0 = 1 SI LO ESTA
-00001112                           267  ; MODIFICA : NADA
-00001112                           268  ; ----------------------------------------------------------
-00001112                           269              
-00001112  48E7 6000                270              MOVEM.L D1-D2, -(A7)
-00001116                           271              
-00001116                           272  ; COMPRUEBA SI EL CLICK IZQUIERDO ESTA PULSADO
-00001116  103C 003D                273              MOVE.B  #61, D0
-0000111A  7200                     274              MOVEQ   #0, D1
-0000111C  4E4F                     275              TRAP    #15
-0000111E  0800 0000                276              BTST    #0, D0
-00001122                           277              ; SI NO ESTA PULSADO, SALTA AL FINAL
-00001122  6700 002E                278              BEQ     STBTNNOCLICK
-00001126                           279              ; USAREMOS CMP, ASI QUE NOS INTERESA TENER
-00001126                           280              ; LAS COORDENADAS EN LA PALABRA INFERIOR
-00001126                           281              ; COLOCAMOS LA COORDENADA Y DEL RATON EN D2
-00001126                           282              ; Y LA COORDENADA X EN LA PALABRA INFERIOR DE D1
-00001126  2401                     283              MOVE.L  D1, D2
-00001128                           284              ; PARA MOVER LA COORDENADA Y A LA PALABRA
-00001128                           285              ; INFERIOR, USAMOS LSR
-00001128                           286              ; LSR SOLO DEJA 8 BITS, 
-00001128                           287              ; ASI QUE LO USAMOS DOS VECES
-00001128  E08A                     288              LSR.L    #8, D2
-0000112A  E08A                     289              LSR.L    #8, D2
-0000112C                           290              
-0000112C                           291              ; SI ESTA PULSADO, COMPRUEBA SI ESTA EN EL BOTON
-0000112C                           292              ; COMPROBANDO SI ESTA EN LAS COORDENADAS QUE CUBRE
-0000112C                           293              ; EL BOTON
-0000112C  B27C 015E                294              CMP.W   #STBTNX1, D1
-00001130  6D00 0020                295              BLT     STBTNNOCLICK
-00001134  B47C 0113                296              CMP.W   #STBTNY1, D2
-00001138  6D00 0018                297              BLT     STBTNNOCLICK
-0000113C  B27C 01C2                298              CMP.W   #STBTNX2, D1
-00001140  6E00 0010                299              BGT     STBTNNOCLICK
-00001144  B47C 0145                300              CMP.W   #STBTNY2, D2
-00001148  6E00 0008                301              BGT     STBTNNOCLICK
-0000114C                           302              
-0000114C  7001                     303              MOVEQ   #1, D0
-0000114E  6000 0004                304              BRA STBTNCLICKEND
-00001152                           305  STBTNNOCLICK
-00001152  7000                     306              MOVEQ   #0, D0
-00001154                           307  STBTNCLICKEND
-00001154                           308  
-00001154  4CDF 0006                309              MOVEM.L (A7)+, D1-D2
-00001158  4E75                     310              RTS
-0000115A                           311              
-0000115A                           312  
-0000115A                           313  
-0000115A                           314  -------------------- end include --------------------
-0000115A                           315      INCLUDE "PLAYER1.X68"
-0000115A                           316  ; PLAYER1
-0000115A                           317  ; Inicializar, mover con el teclado y dibujar el cubo que representa al luchador.
-0000115A                           318  
-0000115A                           319  ; ----------------------------------------------------------
-0000115A                           320  ; Coloca el cubo en su posicion inicial en pantalla
-0000115A                           321  INICIALIZAR_CUBO
-0000115A  48E7 C000                322              MOVEM.L D0-D1, -(A7)            ; Guardar registros en la pila
-0000115E                           323  
-0000115E  303C 0096                324              MOVE.W  #150, D0
-00001162  31C0 10BC                325              MOVE.W  D0, (POS_X)             ; Posicion X inicial (izquierda)
-00001166  323C 01D6                326              MOVE.W  #SCRHEIGH-ALTO_CUBO-40, D1
-0000116A  31C1 10BE                327              MOVE.W  D1, (POS_Y)             ; Posicion Y inicial (encima del suelo)
-0000116E                           328  
-0000116E  4CDF 0003                329              MOVEM.L (A7)+, D0-D1            ; Restaurar registros
-00001172  4E75                     330              RTS
-00001174                           331  
-00001174                           332  ; ----------------------------------------------------------
-00001174                           333  ; MOVER_CUBO
-00001174                           334  ; Lee las teclas pulsadas y mueve el cubo sin salirse de los bordes de la pantalla
-00001174                           335  
-00001174                           336  MOVER_CUBO
-00001174  48E7 E000                337              MOVEM.L D0-D2, -(A7)            ; Guardar registros de trabajo
-00001178                           338  
-00001178                           339              ; Comprobar tecla IZQUIERDA
-00001178  103C 0013                340              MOVE.B  #19, D0                 ; Tarea 19: consultar estado de tecla
-0000117C  7241                     341              MOVE.L  #TECLA_IZQ, D1          ; Tecla a comprobar
-0000117E  4E4F                     342              TRAP    #15
-00001180  0801 0000                343              BTST.L  #0, D1                  ; Bit 0 = 1 significa tecla pulsada
-00001184  6700 0016                344              BEQ     COMPROBAR_DER           ; Si no esta pulsada, pasar a derecha
-00001188                           345  
-00001188  3438 10BC                346              MOVE.W  (POS_X), D2
-0000118C  5342                     347              SUB.W   #VELOCIDAD_CUBO, D2     ; Mover hacia la izquierda (restar X)
-0000118E  B47C 0000                348              CMP.W   #0, D2                  ; Comprobar borde izquierdo
-00001192  6C00 0004                349              BGE     GUARDAR_IZQ             ; Si no se sale, guardar
-00001196  4242                     350              CLR.W   D2                      ; Fijar en 0 para no salirse
-00001198                           351  
-00001198                           352  GUARDAR_IZQ
-00001198  31C2 10BC                353              MOVE.W  D2, (POS_X)             ; Guardar nueva posicion X
-0000119C                           354  
-0000119C                           355  COMPROBAR_DER
-0000119C                           356              ; Comprobar tecla DERECHA (D)
-0000119C  103C 0013                357              MOVE.B  #19, D0
-000011A0  7244                     358              MOVE.L  #TECLA_DER, D1
-000011A2  4E4F                     359              TRAP    #15
-000011A4  0801 0000                360              BTST.L  #0, D1
-000011A8  6700 0018                361              BEQ     COMPROBAR_UP            ; Si no esta pulsada, pasar a arriba
-000011AC                           362  
-000011AC  3438 10BC                363              MOVE.W  (POS_X), D2
-000011B0  5242                     364              ADD.W   #VELOCIDAD_CUBO, D2     ; Mover hacia la derecha (sumar X)
-000011B2  B47C 02EE                365              CMP.W   #SCRWIDTH-ANCHO_CUBO, D2 ; Comprobar borde derecho
-000011B6  6F00 0006                366              BLE     GUARDAR_DER             ; Si cabe en pantalla, guardar
-000011BA  343C 02EE                367              MOVE.W  #SCRWIDTH-ANCHO_CUBO, D2 ; Fijar en el limite derecho
-000011BE                           368  
-000011BE                           369  GUARDAR_DER
-000011BE  31C2 10BC                370              MOVE.W  D2, (POS_X)             ; Guardar nueva posicion X
-000011C2                           371  
-000011C2                           372  COMPROBAR_UP
-000011C2                           373              ; Comprobar tecla ARRIBA (W)
-000011C2  103C 0013                374              MOVE.B  #19, D0
-000011C6  7257                     375              MOVE.L  #TECLA_ARR, D1
-000011C8  4E4F                     376              TRAP    #15
-000011CA  0801 0000                377              BTST.L  #0, D1
-000011CE  6700 0016                378              BEQ     COMPROBAR_DOWN          ; Si no esta pulsada, pasar a abajo
-000011D2                           379  
-000011D2  3438 10BE                380              MOVE.W  (POS_Y), D2
-000011D6  5342                     381              SUB.W   #VELOCIDAD_CUBO, D2     ; Mover hacia arriba (restar Y)
-000011D8  B47C 0000                382              CMP.W   #0, D2                  ; Comprobar borde superior
-000011DC  6C00 0004                383              BGE     GUARDAR_ARR             ; Si no se sale, guardar
-000011E0  4242                     384              CLR.W   D2                      ; Fijar en 0 para no salirse
-000011E2                           385  
-000011E2                           386  GUARDAR_ARR
-000011E2  31C2 10BE                387              MOVE.W  D2, (POS_Y)             ; Guardar nueva posicion Y
-000011E6                           388  
-000011E6                           389  COMPROBAR_DOWN
-000011E6                           390              ; Comprobar tecla ABAJO
-000011E6  103C 0013                391              MOVE.B  #19, D0
-000011EA  7253                     392              MOVE.L  #TECLA_ABA, D1
-000011EC  4E4F                     393              TRAP    #15
-000011EE  0801 0000                394              BTST.L  #0, D1
-000011F2  6700 0018                395              BEQ     FIN_MOVER_CUBO          ; Si no esta pulsada, terminar
-000011F6                           396  
-000011F6  3438 10BE                397              MOVE.W  (POS_Y), D2
-000011FA  5242                     398              ADD.W   #VELOCIDAD_CUBO, D2     ; Mover hacia abajo (sumar Y)
-000011FC  B47C 01FE                399              CMP.W   #SCRHEIGH-ALTO_CUBO, D2 ; Comprobar borde inferior
-00001200  6F00 0006                400              BLE     GUARDAR_ABA             ; Si cabe en pantalla, guardar
-00001204  343C 01FE                401              MOVE.W  #SCRHEIGH-ALTO_CUBO, D2 ; Fijar en el limite inferior
-00001208                           402  
-00001208                           403  GUARDAR_ABA
-00001208  31C2 10BE                404              MOVE.W  D2, (POS_Y)             ; Guardar nueva posicion Y
-0000120C                           405  
-0000120C                           406  FIN_MOVER_CUBO
-0000120C  4CDF 0007                407              MOVEM.L (A7)+, D0-D2            ; Restaurar registros
-00001210  4E75                     408              RTS
-00001212                           409  
-00001212                           410  ; ----------------------------------------------------------
-00001212                           411  ; DIBUJAR_CUBO
-00001212                           412  ; Dibuja un rectangulo coloreado en (POS_X, POS_Y)
-00001212                           413  ; ----------------------------------------------------------
-00001212                           414  DIBUJAR_CUBO
-00001212  48E7 F800                415              MOVEM.L D0-D4, -(A7)            ; Guardar registros
-00001216                           416  
-00001216                           417              ; Color del borde (blanco)
-00001216  223C 00FFFFFF            418              MOVE.L  #$00FFFFFF, D1
-0000121C  103C 0050                419              MOVE.B  #80, D0                 ; Tarea 80: color del lapiz/borde
-00001220  4E4F                     420              TRAP    #15
-00001222                           421  
-00001222                           422              ; Color del relleno
-00001222  223C 000000C8            423              MOVE.L  #$000000C8, D1
-00001228  103C 0051                424              MOVE.B  #81, D0                 ; Tarea 81: color de relleno
-0000122C  4E4F                     425              TRAP    #15
-0000122E                           426  
-0000122E                           427              ; Calcular esquinas del rectangulo:
-0000122E                           428              ; (D1, D2) = superior izquierda (D3, D4) = inferior derecha
-0000122E  3238 10BC                429              MOVE.W  (POS_X), D1
-00001232  3438 10BE                430              MOVE.W  (POS_Y), D2
-00001236  3601                     431              MOVE.W  D1, D3
-00001238  0643 0032                432              ADD.W   #ANCHO_CUBO, D3
-0000123C  3802                     433              MOVE.W  D2, D4
-0000123E  0644 005A                434              ADD.W   #ALTO_CUBO, D4
-00001242                           435  
-00001242                           436              ; Dibujar rectangulo relleno
-00001242  103C 0057                437              MOVE.B  #87, D0                 ; Tarea 87: rectangulo relleno
-00001246  4E4F                     438              TRAP    #15
-00001248                           439  
-00001248  4CDF 001F                440              MOVEM.L (A7)+, D0-D4            ; Restaurar registros
-0000124C  4E75                     441              RTS
-0000124E                           442  
-0000124E                           443  
-0000124E                           444  -------------------- end include --------------------
-0000124E                           445  
-0000124E                           446  START:                  ; Primera instruccion del programa
-0000124E                           447  
-0000124E                           448      ;-- INICIALIZACION --
-0000124E  4EB8 1006                449      JSR     SYSINIT
-00001252  4EB8 115A                450      JSR     INICIALIZAR_CUBO
-00001256                           451  
-00001256                           452  BUCLE_PRINCIPAL:
-00001256                           453      ;-- UPDATE --
-00001256                           454      ; Leer dispositivos de entrada
-00001256  4EB8 1112                455      JSR     STBTNCLICK
-0000125A                           456      ; Actualizar logica del juego
-0000125A  4EB8 1174                457      JSR     MOVER_CUBO
-0000125E                           458  
-0000125E                           459      ;-- SYNC --
-0000125E                           460  
-0000125E                           461      ;-- PLOT --
-0000125E                           462      ; Limpiar buffer oculto antes de redibujar el frame
-0000125E  103C 000B                463      MOVE.B  #11, D0
-00001262  323C FF00                464      MOVE.W  #$FF00, D1
-00001266  4E4F                     465      TRAP    #15
-00001268                           466  
-00001268                           467      ; Codigo de prueba para pintar el boton
-00001268  4EB8 10C0                468      JSR     STBTNPLOT
-0000126C                           469  
-0000126C                           470      ; Pintar el cubo luchador
-0000126C  4EB8 1212                471      JSR     DIBUJAR_CUBO
-00001270                           472  
-00001270                           473      ; Si el boton esta pulsado, pinta un cuadrado rojo en la esquina
-00001270  B07C 0000                474      CMP.W   #0, D0
-00001274  6700 000C                475      BEQ     NO_PINTAR_CUADRO
-00001278  223C 000000FF            476      MOVE.L  #$000000FF, D1
-0000127E  6000 0004                477      BRA     FIN_PRUEBA_CUADRO
-00001282                           478  
-00001282                           479      ; Si no esta pulsado, rellena de negro el espacio anterior
-00001282                           480  NO_PINTAR_CUADRO:
-00001282  7200                     481      MOVE.L  #$00000000, D1
-00001284                           482  
-00001284                           483  FIN_PRUEBA_CUADRO:
-00001284  103C 0051                484      MOVE.B  #81, D0
-00001288  4E4F                     485      TRAP    #15
-0000128A  323C 0000                486      MOVE.W  #0, D1
-0000128E  343C 0000                487      MOVE.W  #0, D2
-00001292  363C 0064                488      MOVE.W  #100, D3
-00001296  383C 0064                489      MOVE.W  #100, D4
-0000129A  103C 0057                490      MOVE.B  #87, D0
-0000129E  4E4F                     491      TRAP    #15
-000012A0                           492  
-000012A0                           493      ; Esperar antes del siguiente frame para conseguir los FPS indicados
-000012A0  103C 0017                494      MOVE.B  #23, D0
-000012A4  103C 005E                495      MOVE.B  #94, D0
-000012A8  123C 0001                496      MOVE.B  #WAITTIME, D1
-000012AC  4E4F                     497      TRAP    #15
-000012AE                           498      ; Volcar buffer oculto a pantalla
-000012AE  4E4F                     499      TRAP    #15
-000012B0                           500  
-000012B0  60A4                     501      BRA     BUCLE_PRINCIPAL
-000012B2                           502  
-000012B2  FFFF FFFF                503      SIMHALT
-000012B6                           504      END     START
+00001006                            83  
+00001006                            84  
+00001006                            85  
+00001006                            86  
+00001006                            87  
+00001006                            88  
+00001006                            89  -------------------- end include --------------------
+00001006                            90      INCLUDE "SYSTEM.X68"
+00001006                            91  ; SYSTEM
+00001006                            92  
+00001006                            93  ; ----------------------------------------------------------
+00001006                            94  SYSINIT
+00001006                            95  ; INICIALIZA EL SISTEMA
+00001006                            96  ; INPUT    : NADA
+00001006                            97  ; OUTPUT   : NADA
+00001006                            98  ; MODIFICA : NADA
+00001006                            99  ; ----------------------------------------------------------
+00001006                           100  
+00001006  4EB9 00001022            101              JSR SCRINIT
+0000100C  4EB9 00001014            102              JSR KBINIT
+00001012  4E75                     103              RTS
+00001014                           104  
+00001014                           105  ; ----------------------------------------------------------
+00001014                           106  KBINIT
+00001014                           107  ; INICIALIZA LAS VARIABLES DEL TECLADO
+00001014                           108  ; INPUT    : NADA
+00001014                           109  ; OUTPUT   : NADA
+00001014                           110  ; MODIFICA : NADA
+00001014                           111  ; ----------------------------------------------------------
+00001014                           112  
+00001014  4239 00001092            113              CLR.B   (KBVAL)
+0000101A  4239 00001093            114              CLR.B   (KBEDGE)
+00001020  4E75                     115              RTS
+00001022                           116             
+00001022                           117  ; ----------------------------------------------------------            
+00001022                           118  SCRINIT
+00001022                           119  ; INICIALIZAR PANTALLA. PONER LA RESOLUCION CORRECTA, 
+00001022                           120  ; EL MODO VENTANA, LIMPIAR LA PANTALLA E INICIALIZAR
+00001022                           121  ; EL DOBLE BUFFER
+00001022                           122  ; INPUT     : NADA
+00001022                           123  ; OUTPUT    : NADA
+00001022                           124  ; MODIFICA  : NADA
+00001022                           125  ; ----------------------------------------------------------   
+00001022                           126              
+00001022  48E7 C000                127              MOVEM.L D0-D1, -(A7)
+00001026                           128              
+00001026                           129              ; RESOLUCION
+00001026  103C 0021                130              MOVE.B  #33, D0
+0000102A  223C 03200258            131              MOVE.L  #SCRWIDTH<<16|SCRHEIGH, D1
+00001030  4E4F                     132              TRAP    #15
+00001032                           133              
+00001032                           134              ; MODO VENTANA
+00001032  7201                     135              MOVE.L  #1, D1
+00001034  4E4F                     136              TRAP    #15
+00001036                           137              
+00001036                           138              ; LIMPIAR
+00001036  103C 000B                139              MOVE.B  #11, D0
+0000103A  323C FF00                140              MOVE.W  #$FF00, D1
+0000103E  4E4F                     141              TRAP    #15
+00001040                           142              
+00001040                           143              ; INICIALIZAR EL DOBLE BUFFER
+00001040  103C 005C                144              MOVE.B  #92, D0
+00001044  123C 0011                145              MOVE.B  #17, D1
+00001048  4E4F                     146              TRAP    #15
+0000104A                           147                          
+0000104A  4CDF 0003                148              MOVEM.L (A7)+,D0-D1
+0000104E  4E75                     149              RTS
+00001050                           150  ; ----------------------------------------------------------
+00001050                           151  
+00001050                           152  ; ----------------------------------------------------------
+00001050                           153  DETECTKB
+00001050                           154  ; DETECTA LOS INPUTS DEL TECLADO
+00001050                           155  ; INPUT    : NADA
+00001050                           156  ; OUTPUT   : NADA
+00001050                           157  ; MODIFICA : KBVAL, KBEDGE
+00001050                           158  ; ----------------------------------------------------------
+00001050                           159  
+00001050  48E7 F000                160              MOVEM.L D0-D3, -(A7)
+00001054                           161              
+00001054                           162              ; Consultamos el estado de las 4 teclas de movimiento
+00001054  223C 57415344            163              MOVE.L  #(KEYW<<24)|(KEYA<<16)|(KEYS<<8)|(KEYD), D1
+0000105A  103C 0013                164              MOVE.B  #19, D0
+0000105E  4E4F                     165              TRAP    #15
+00001060                           166              
+00001060                           167              ; Convertimos el resultado al formato deseado
+00001060  4202                     168              CLR.B   D2
+00001062  4EB9 00001084            169              JSR     .PACK
+00001068                           170              
+00001068                           171              ; Calculamos KBEDGE
+00001068  1039 00001092            172              MOVE.B  (KBVAL), D0
+0000106E  4600                     173              NOT.B   D0
+00001070  C002                     174              AND.B   D2, D0
+00001072  13C0 00001093            175              MOVE.B  D0, (KBEDGE)
+00001078                           176              
+00001078                           177              ; Guardamos KBVAL
+00001078  13C2 00001092            178              MOVE.B  D2, (KBVAL)
+0000107E                           179              
+0000107E                           180              
+0000107E  4CDF 000F                181              MOVEM.L (A7)+, D0-D3
+00001082  4E75                     182              RTS
+00001084                           183              ; Subrutina para mover los bits de la deteccion del teclado 
+00001084                           184              ; al principio: si las 4 teclas del trap estuvieran pulsadas
+00001084                           185              ; devolveria 111...111. Con .PACK lo convertimos en 1111
+00001084                           186  .PACK
+00001084  363C 0003                187              MOVE.W  #3, D3
+00001088                           188  .LOOP
+00001088  E189                     189              LSL.L   #8, D1
+0000108A  E312                     190              ROXL.B  #1, D2
+0000108C  51CB FFFA                191              DBRA.W  D3, .LOOP
+00001090  4E75                     192              RTS
+00001092                           193  
+00001092                           194  
+00001092                           195  
+00001092                           196              
+00001092                           197              
+00001092                           198  
+00001092                           199  
+00001092                           200  
+00001092                           201  -------------------- end include --------------------
+00001092                           202      INCLUDE "SYSVAR.X68"
+00001092                           203  ; Variables del sistema
+00001092                           204  ;-- VARIABLES DEL TECLADO --
+00001092                           205  KBVAL   DS.B    1
+00001093                           206  KBEDGE  DS.B    1
+00001094                           207  
+00001094                           208  
+00001094                           209  
+00001094                           210  -------------------- end include --------------------
+00001094                           211      INCLUDE "VARS.X68"
+00001094                           212  ;VARIABLES
+00001094                           213  
+00001094                           214  ;PLAYER 1 VARIABLES
+00001094                           215  P1X         DS.W    1
+00001096                           216  P1Y         DS.W    1
+00001098                           217  
+00001098                           218  
+00001098                           219  ;PLAYER 2 VARIABLES
+00001098                           220  P2X         DS.W    1
+0000109A                           221  P2Y         DS.W    1
+0000109C                           222  
+0000109C                           223  ;CUBO VARIABLE
+0000109C                           224  POS_X           DS.W    1               ; Coordenada X actual del cubo
+0000109E                           225  POS_Y           DS.W    1               ; Coordenada Y actual del cubo
+000010A0                           226  
+000010A0                           227  -------------------- end include --------------------
+000010A0                           228      INCLUDE "STARTBUTTON.X68"
+000010A0                           229  ; START BUTTON
+000010A0                           230  
+000010A0                           231  ; ----------------------------------------------------------
+000010A0                           232  STBTNPLOT
+000010A0                           233  ; PINTA EL BOTON DE START
+000010A0                           234  ; INPUT    : NADA
+000010A0                           235  ; OUTPUT   : NADA
+000010A0                           236  ; MODIFICA : NADA
+000010A0                           237  ; ----------------------------------------------------------
+000010A0                           238  
+000010A0  48E7 F840                239          MOVEM.L D0-D4/A1, -(A7)
+000010A4                           240          
+000010A4                           241  ; COLOR DE FONDO
+000010A4  223C 00FFFFFF            242          MOVE.L  #STBTNBGCLR, D1
+000010AA  103C 0051                243          MOVE.B  #81, D0
+000010AE  4E4F                     244          TRAP    #15
+000010B0                           245  ; COLOR DEL BORDE
+000010B0  223C 00C0C0C0            246          MOVE.L  #STBTNBDCLR, D1
+000010B6  103C 0050                247          MOVE.B  #80, D0
+000010BA  4E4F                     248          TRAP    #15
+000010BC                           249  ; COLOR DEL TEXTO
+000010BC  7200                     250          MOVE.L  #STBTNTXTCLR, D1
+000010BE  103C 0015                251          MOVE.B  #21, D0
+000010C2  4E4F                     252          TRAP    #15
+000010C4                           253  ; PINTAR EL RECTANGULO DEL BOTON
+000010C4  323C 015E                254          MOVE.W  #STBTNX1, D1
+000010C8  343C 0113                255          MOVE.W  #STBTNY1, D2
+000010CC  363C 01C2                256          MOVE.W  #STBTNX2, D3
+000010D0  383C 0145                257          MOVE.W  #STBTNY2, D4
+000010D4  103C 0057                258          MOVE.B  #87, D0
+000010D8  4E4F                     259          TRAP    #15
+000010DA                           260         
+000010DA                           261  ; PINTAR TEXTO
+000010DA  43F8 1000                262          LEA     STBTNTXT, A1
+000010DE                           263          ; CENTRAR EL TEXTO EN EL RECTANGULO
+000010DE  323C 017C                264          MOVE.W  #STBTNX1+(STBTNWIDTH-STBTNTXTWIDTH)/2, D1
+000010E2  343C 0124                265          MOVE.W  #STBTNY1+(STBTNHEIGH-CHARHEIGH)/2, D2
+000010E6  103C 005F                266          MOVE.B  #95, D0
+000010EA  4E4F                     267          TRAP    #15
+000010EC                           268          
+000010EC  4CDF 021F                269          MOVEM.L (A7)+,D0-D4/A1
+000010F0  4E75                     270          RTS
+000010F2                           271              
+000010F2                           272  ; ----------------------------------------------------------
+000010F2                           273  STBTNCLICK
+000010F2                           274  ; COMPRUEBA SI EL BOTON START HA SIDO PULSADO
+000010F2                           275  ; INPUT    : NADA
+000010F2                           276  ; OUTPUT   : D0 = 0 SI NO ESTA PULSADO, D0 = 1 SI LO ESTA
+000010F2                           277  ; MODIFICA : NADA
+000010F2                           278  ; ----------------------------------------------------------
+000010F2                           279              
+000010F2  48E7 6000                280              MOVEM.L D1-D2, -(A7)
+000010F6                           281              
+000010F6                           282  ; COMPRUEBA SI EL CLICK IZQUIERDO ESTA PULSADO
+000010F6  103C 003D                283              MOVE.B  #61, D0
+000010FA  7200                     284              MOVEQ   #0, D1
+000010FC  4E4F                     285              TRAP    #15
+000010FE  0800 0000                286              BTST    #0, D0
+00001102                           287              ; SI NO ESTA PULSADO, SALTA AL FINAL
+00001102  6700 002E                288              BEQ     STBTNNOCLICK
+00001106                           289              ; USAREMOS CMP, ASI QUE NOS INTERESA TENER
+00001106                           290              ; LAS COORDENADAS EN LA PALABRA INFERIOR
+00001106                           291              ; COLOCAMOS LA COORDENADA Y DEL RATON EN D2
+00001106                           292              ; Y LA COORDENADA X EN LA PALABRA INFERIOR DE D1
+00001106  2401                     293              MOVE.L  D1, D2
+00001108                           294              ; PARA MOVER LA COORDENADA Y A LA PALABRA
+00001108                           295              ; INFERIOR, USAMOS LSR
+00001108                           296              ; LSR SOLO DEJA 8 BITS, 
+00001108                           297              ; ASI QUE LO USAMOS DOS VECES
+00001108  E08A                     298              LSR.L    #8, D2
+0000110A  E08A                     299              LSR.L    #8, D2
+0000110C                           300              
+0000110C                           301              ; SI ESTA PULSADO, COMPRUEBA SI ESTA EN EL BOTON
+0000110C                           302              ; COMPROBANDO SI ESTA EN LAS COORDENADAS QUE CUBRE
+0000110C                           303              ; EL BOTON
+0000110C  B27C 015E                304              CMP.W   #STBTNX1, D1
+00001110  6D00 0020                305              BLT     STBTNNOCLICK
+00001114  B47C 0113                306              CMP.W   #STBTNY1, D2
+00001118  6D00 0018                307              BLT     STBTNNOCLICK
+0000111C  B27C 01C2                308              CMP.W   #STBTNX2, D1
+00001120  6E00 0010                309              BGT     STBTNNOCLICK
+00001124  B47C 0145                310              CMP.W   #STBTNY2, D2
+00001128  6E00 0008                311              BGT     STBTNNOCLICK
+0000112C                           312              
+0000112C  7001                     313              MOVEQ   #1, D0
+0000112E  6000 0004                314              BRA STBTNCLICKEND
+00001132                           315  STBTNNOCLICK
+00001132  7000                     316              MOVEQ   #0, D0
+00001134                           317  STBTNCLICKEND
+00001134                           318  
+00001134  4CDF 0006                319              MOVEM.L (A7)+, D1-D2
+00001138  4E75                     320              RTS
+0000113A                           321              
+0000113A                           322  
+0000113A                           323  
+0000113A                           324  -------------------- end include --------------------
+0000113A                           325      INCLUDE "PLAYER1.X68"
+0000113A                           326  ; PLAYER1
+0000113A                           327  ; Inicializar, mover con el teclado y dibujar el cubo que representa al luchador.
+0000113A                           328  
+0000113A                           329  ; ----------------------------------------------------------
+0000113A                           330  ; Coloca el cubo en su posicion inicial en pantalla
+0000113A                           331  INICIALIZAR_CUBO
+0000113A  48E7 C000                332              MOVEM.L D0-D1, -(A7)            ; Guardar registros en la pila
+0000113E                           333  
+0000113E  303C 0096                334              MOVE.W  #150, D0
+00001142  31C0 109C                335              MOVE.W  D0, (POS_X)             ; Posicion X inicial (izquierda)
+00001146  323C 01D6                336              MOVE.W  #SCRHEIGH-ALTO_CUBO-40, D1
+0000114A  31C1 109E                337              MOVE.W  D1, (POS_Y)             ; Posicion Y inicial (encima del suelo)
+0000114E                           338  
+0000114E  4CDF 0003                339              MOVEM.L (A7)+, D0-D1            ; Restaurar registros
+00001152  4E75                     340              RTS
+00001154                           341  
+00001154                           342  ; ----------------------------------------------------------
+00001154                           343  ; MOVER_CUBO
+00001154                           344  ; Lee las teclas pulsadas y mueve el cubo sin salirse de los bordes de la pantalla
+00001154                           345  
+00001154                           346  MOVER_CUBO
+00001154  48E7 2000                347              MOVEM.L D2, -(A7)            ; Guardar registros de trabajo
+00001158                           348  
+00001158                           349              ; Comprobar tecla IZQUIERDA (A)
+00001158  0838 0002 1092           350              BTST    #BITKEYA, (KBVAL)       ; Bit indicado = 1 significa tecla pulsada
+0000115E  6700 0016                351              BEQ     .CHECK_RIGHT            ; Si no esta pulsada, pasar a derecha
+00001162                           352  
+00001162  3438 109C                353              MOVE.W  (POS_X), D2
+00001166  5B42                     354              SUB.W   #VELOCIDAD_CUBO, D2     ; Mover hacia la izquierda (restar X)
+00001168  B47C 0000                355              CMP.W   #0, D2                  ; Comprobar borde izquierdo
+0000116C  6C00 0004                356              BGE     .STORE_LEFT             ; Si no se sale, guardar
+00001170  4242                     357              CLR.W   D2                      ; Fijar en 0 para no salirse
+00001172                           358  
+00001172                           359  .STORE_LEFT
+00001172  31C2 109C                360              MOVE.W  D2, (POS_X)             ; Guardar nueva posicion X
+00001176                           361  
+00001176                           362  .CHECK_RIGHT
+00001176                           363              ; Comprobar tecla DERECHA (D)
+00001176  0838 0000 1092           364              BTST    #BITKEYD, (KBVAL)
+0000117C  6700 0018                365              BEQ     .CHECK_UP            ; Si no esta pulsada, pasar a arriba
+00001180                           366  
+00001180  3438 109C                367              MOVE.W  (POS_X), D2
+00001184  5A42                     368              ADD.W   #VELOCIDAD_CUBO, D2      ; Mover hacia la derecha (sumar X)
+00001186  B47C 02EE                369              CMP.W   #SCRWIDTH-ANCHO_CUBO, D2 ; Comprobar borde derecho
+0000118A  6F00 0006                370              BLE     .STORE_RIGHT             ; Si cabe en pantalla, guardar
+0000118E  343C 02EE                371              MOVE.W  #SCRWIDTH-ANCHO_CUBO, D2 ; Fijar en el limite derecho
+00001192                           372  
+00001192                           373  .STORE_RIGHT
+00001192  31C2 109C                374              MOVE.W  D2, (POS_X)             ; Guardar nueva posicion X
+00001196                           375  
+00001196                           376  .CHECK_UP
+00001196                           377              ; Comprobar tecla ARRIBA (W)
+00001196  0838 0003 1092           378              BTST    #BITKEYW, (KBVAL)
+0000119C  6700 0016                379              BEQ     .CHECK_DOWN              ; Si no esta pulsada, pasar a abajo
+000011A0                           380  
+000011A0  3438 109E                381              MOVE.W  (POS_Y), D2
+000011A4  5B42                     382              SUB.W   #VELOCIDAD_CUBO, D2     ; Mover hacia arriba (restar Y)
+000011A6  B47C 0000                383              CMP.W   #0, D2                  ; Comprobar borde superior
+000011AA  6C00 0004                384              BGE     .STORE_UP               ; Si no se sale, guardar
+000011AE  4242                     385              CLR.W   D2                      ; Fijar en 0 para no salirse
+000011B0                           386  
+000011B0                           387  .STORE_UP
+000011B0  31C2 109E                388              MOVE.W  D2, (POS_Y)             ; Guardar nueva posicion Y
+000011B4                           389  
+000011B4                           390  .CHECK_DOWN
+000011B4                           391              ; Comprobar tecla ABAJO (S)
+000011B4  0838 0001 1092           392              BTST    #BITKEYS, (KBVAL)
+000011BA  6700 0018                393              BEQ     .END_P1_MOVEMENT        ; Si no esta pulsada, terminar
+000011BE                           394  
+000011BE  3438 109E                395              MOVE.W  (POS_Y), D2
+000011C2  5A42                     396              ADD.W   #VELOCIDAD_CUBO, D2     ; Mover hacia abajo (sumar Y)
+000011C4  B47C 01FE                397              CMP.W   #SCRHEIGH-ALTO_CUBO, D2 ; Comprobar borde inferior
+000011C8  6F00 0006                398              BLE     .STORE_DOWN             ; Si cabe en pantalla, guardar
+000011CC  343C 01FE                399              MOVE.W  #SCRHEIGH-ALTO_CUBO, D2 ; Fijar en el limite inferior
+000011D0                           400  
+000011D0                           401  .STORE_DOWN
+000011D0  31C2 109E                402              MOVE.W  D2, (POS_Y)             ; Guardar nueva posicion Y
+000011D4                           403  
+000011D4                           404  .END_P1_MOVEMENT
+000011D4  4CDF 0004                405              MOVEM.L (A7)+, D2               ; Restaurar registros
+000011D8  4E75                     406              RTS
+000011DA                           407  
+000011DA                           408  ; ----------------------------------------------------------
+000011DA                           409  ; DIBUJAR_CUBO
+000011DA                           410  ; Dibuja un rectangulo coloreado en (POS_X, POS_Y)
+000011DA                           411  ; ----------------------------------------------------------
+000011DA                           412  DIBUJAR_CUBO
+000011DA  48E7 F800                413              MOVEM.L D0-D4, -(A7)            ; Guardar registros
+000011DE                           414  
+000011DE                           415              ; Color del borde (blanco)
+000011DE  223C 00FFFFFF            416              MOVE.L  #$00FFFFFF, D1
+000011E4  103C 0050                417              MOVE.B  #80, D0                 ; Tarea 80: color del lapiz/borde
+000011E8  4E4F                     418              TRAP    #15
+000011EA                           419  
+000011EA                           420              ; Color del relleno
+000011EA  223C 000000C8            421              MOVE.L  #$000000C8, D1
+000011F0  103C 0051                422              MOVE.B  #81, D0                 ; Tarea 81: color de relleno
+000011F4  4E4F                     423              TRAP    #15
+000011F6                           424  
+000011F6                           425              ; Calcular esquinas del rectangulo:
+000011F6                           426              ; (D1, D2) = superior izquierda (D3, D4) = inferior derecha
+000011F6  3238 109C                427              MOVE.W  (POS_X), D1
+000011FA  3438 109E                428              MOVE.W  (POS_Y), D2
+000011FE  3601                     429              MOVE.W  D1, D3
+00001200  0643 0032                430              ADD.W   #ANCHO_CUBO, D3
+00001204  3802                     431              MOVE.W  D2, D4
+00001206  0644 005A                432              ADD.W   #ALTO_CUBO, D4
+0000120A                           433  
+0000120A                           434              ; Dibujar rectangulo relleno
+0000120A  103C 0057                435              MOVE.B  #87, D0                 ; Tarea 87: rectangulo relleno
+0000120E  4E4F                     436              TRAP    #15
+00001210                           437  
+00001210  4CDF 001F                438              MOVEM.L (A7)+, D0-D4            ; Restaurar registros
+00001214  4E75                     439              RTS
+00001216                           440  
+00001216                           441  
+00001216                           442  
+00001216                           443  -------------------- end include --------------------
+00001216                           444  
+00001216                           445  START:                  ; Primera instruccion del programa
+00001216                           446  
+00001216                           447      ;-- INICIALIZACION --
+00001216  4EB8 1006                448      JSR     SYSINIT
+0000121A  4EB8 113A                449      JSR     INICIALIZAR_CUBO
+0000121E                           450  
+0000121E                           451  BUCLE_PRINCIPAL:
+0000121E                           452      ;-- UPDATE --
+0000121E                           453      ; Leer dispositivos de entrada
+0000121E  4EB8 10F2                454      JSR     STBTNCLICK
+00001222  4EB8 1050                455      JSR     DETECTKB
+00001226                           456      ; Actualizar logica del juego
+00001226  4EB8 1154                457      JSR     MOVER_CUBO
+0000122A                           458  
+0000122A                           459      ;-- SYNC --
+0000122A                           460  
+0000122A                           461      ;-- PLOT --
+0000122A                           462      ; Limpiar buffer oculto antes de redibujar el frame
+0000122A  103C 000B                463      MOVE.B  #11, D0
+0000122E  323C FF00                464      MOVE.W  #$FF00, D1
+00001232  4E4F                     465      TRAP    #15
+00001234                           466  
+00001234                           467      ; Codigo de prueba para pintar el boton
+00001234  4EB8 10A0                468      JSR     STBTNPLOT
+00001238                           469  
+00001238                           470      ; Pintar el cubo luchador
+00001238  4EB8 11DA                471      JSR     DIBUJAR_CUBO
+0000123C                           472  
+0000123C                           473      ; Si el boton esta pulsado, pinta un cuadrado rojo en la esquina
+0000123C  B07C 0000                474      CMP.W   #0, D0
+00001240  6700 000C                475      BEQ     NO_PINTAR_CUADRO
+00001244  223C 000000FF            476      MOVE.L  #$000000FF, D1
+0000124A  6000 0004                477      BRA     FIN_PRUEBA_CUADRO
+0000124E                           478  
+0000124E                           479      ; Si no esta pulsado, rellena de negro el espacio anterior
+0000124E                           480  NO_PINTAR_CUADRO:
+0000124E  7200                     481      MOVE.L  #$00000000, D1
+00001250                           482  
+00001250                           483  FIN_PRUEBA_CUADRO:
+00001250  103C 0051                484      MOVE.B  #81, D0
+00001254  4E4F                     485      TRAP    #15
+00001256  323C 0000                486      MOVE.W  #0, D1
+0000125A  343C 0000                487      MOVE.W  #0, D2
+0000125E  363C 0064                488      MOVE.W  #100, D3
+00001262  383C 0064                489      MOVE.W  #100, D4
+00001266  103C 0057                490      MOVE.B  #87, D0
+0000126A  4E4F                     491      TRAP    #15
+0000126C                           492  
+0000126C                           493      ; Esperar antes del siguiente frame para conseguir los FPS indicados
+0000126C  103C 005E                494      MOVE.B  #94, D0
+00001270  4E4F                     495      TRAP    #15
+00001272  103C 0017                496      MOVE.B  #23, D0
+00001276  123C 0001                497      MOVE.B  #WAITTIME, D1
+0000127A  4E4F                     498      TRAP    #15
+0000127C                           499      ; Volcar buffer oculto a pantalla
+0000127C  4E4F                     500      TRAP    #15
+0000127E                           501  
+0000127E  609E                     502      BRA     BUCLE_PRINCIPAL
+00001280                           503  
+00001280  FFFF FFFF                504      SIMHALT
+00001284                           505      END     START
 
 No errors detected
 No warnings generated
@@ -516,50 +517,55 @@ Symbol-name         Value
 -------------------------
 ALTO_CUBO           5A
 ANCHO_CUBO          32
-BUCLE_PRINCIPAL     1256
+BITKEYA             2
+BITKEYD             0
+BITKEYS             1
+BITKEYW             3
+BUCLE_PRINCIPAL     121E
 CHARHEIGH           10
 CHARWIDTH           8
-COMPROBAR_DER       119C
-COMPROBAR_DOWN      11E6
-COMPROBAR_UP        11C2
-DETECTKB            103C
-DETECTKB:A_NOT_PRESSED  1074
-DETECTKB:DETECT_A   105C
-DETECTKB:DETECT_D   1094
-DETECTKB:DETECT_S   1078
-DETECTKB:D_NOT_PRESSED  10AC
-DETECTKB:ENDKB      10B0
-DETECTKB:S_NOT_PRESSED  1090
-DETECTKB:W_NOT_PRESSED  1058
-DIBUJAR_CUBO        1212
-FIN_MOVER_CUBO      120C
-FIN_PRUEBA_CUADRO   1284
+DETECTKB            1050
+DETECTKB:LOOP       1088
+DETECTKB:PACK       1084
+DIBUJAR_CUBO        11DA
+FIN_PRUEBA_CUADRO   1250
 FPS                 3C
-GUARDAR_ABA         1208
-GUARDAR_ARR         11E2
-GUARDAR_DER         11BE
-GUARDAR_IZQ         1198
-INICIALIZAR_CUBO    115A
-MOVER_CUBO          1174
-NO_PINTAR_CUADRO    1282
-P1X                 10B4
-P1Y                 10B6
-P2X                 10B8
-P2Y                 10BA
-POS_X               10BC
-POS_Y               10BE
+INICIALIZAR_CUBO    113A
+KBEDGE              1093
+KBINIT              1014
+KBVAL               1092
+KEYA                41
+KEYD                44
+KEYS                53
+KEYW                57
+MOVER_CUBO          1154
+MOVER_CUBO:CHECK_DOWN  11B4
+MOVER_CUBO:CHECK_RIGHT  1176
+MOVER_CUBO:CHECK_UP  1196
+MOVER_CUBO:END_P1_MOVEMENT  11D4
+MOVER_CUBO:STORE_DOWN  11D0
+MOVER_CUBO:STORE_LEFT  1172
+MOVER_CUBO:STORE_RIGHT  1192
+MOVER_CUBO:STORE_UP  11B0
+NO_PINTAR_CUADRO    124E
+P1X                 1094
+P1Y                 1096
+P2X                 1098
+P2Y                 109A
+POS_X               109C
+POS_Y               109E
 SCRHEIGH            258
-SCRINIT             100E
+SCRINIT             1022
 SCRWIDTH            320
-START               124E
+START               1216
 STBTNBDCLR          C0C0C0
 STBTNBGCLR          FFFFFF
-STBTNCLICK          1112
-STBTNCLICKEND       1154
+STBTNCLICK          10F2
+STBTNCLICKEND       1134
 STBTNHEIGH          32
 STBTNLEN            5
-STBTNNOCLICK        1152
-STBTNPLOT           10C0
+STBTNNOCLICK        1132
+STBTNPLOT           10A0
 STBTNTXT            1000
 STBTNTXTCLR         0
 STBTNTXTWIDTH       28
@@ -569,9 +575,5 @@ STBTNX2             1C2
 STBTNY1             113
 STBTNY2             145
 SYSINIT             1006
-TECLA_ABA           53
-TECLA_ARR           57
-TECLA_DER           44
-TECLA_IZQ           41
-VELOCIDAD_CUBO      1
+VELOCIDAD_CUBO      5
 WAITTIME            1

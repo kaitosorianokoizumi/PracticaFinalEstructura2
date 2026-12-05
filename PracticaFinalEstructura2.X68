@@ -24,6 +24,7 @@ BUCLE_PRINCIPAL:
     ;-- UPDATE --
     ; Leer dispositivos de entrada
     JSR     STBTNCLICK
+    JSR     DETECTKB
     ; Actualizar logica del juego
     JSR     MOVER_CUBO
 
@@ -62,9 +63,10 @@ FIN_PRUEBA_CUADRO:
     TRAP    #15
 
     ; Esperar antes del siguiente frame para conseguir los FPS indicados
-    MOVE.B  #23, D0
     MOVE.B  #94, D0
-    MOVE.B  #WAITIME, D1
+    TRAP    #15
+    MOVE.B  #23, D0
+    MOVE.B  #WAITTIME, D1
     TRAP    #15
     ; Volcar buffer oculto a pantalla
     TRAP    #15
@@ -73,6 +75,7 @@ FIN_PRUEBA_CUADRO:
 
     SIMHALT
     END     START
+
 
 
 *~Font name~Courier New~

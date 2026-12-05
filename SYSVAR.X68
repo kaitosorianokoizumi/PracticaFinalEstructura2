@@ -2,10 +2,9 @@
 ; Variables del sistema
 *-----------------------------------------------------------
 ;-- VARIABLES DEL TECLADO --
-KBW     DS.B    1
-KBA     DS.B    1
-KBS     DS.B    1
-KBD     DS.B    1
+KBVAL   DS.B    1
+KBEDGE  DS.B    1
+
 
 
 *~Font name~Courier New~

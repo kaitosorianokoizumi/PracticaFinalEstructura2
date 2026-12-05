@@ -11,9 +11,21 @@ SYSINIT
 ; ----------------------------------------------------------
 
             JSR SCRINIT
-            
+            JSR KBINIT
             RTS
-            
+
+; ----------------------------------------------------------
+KBINIT
+; INICIALIZA LAS VARIABLES DEL TECLADO
+; INPUT    : NADA
+; OUTPUT   : NADA
+; MODIFICA : NADA
+; ----------------------------------------------------------
+
+            CLR.B   (KBVAL)
+            CLR.B   (KBEDGE)
+            RTS
+           
 ; ----------------------------------------------------------            
 SCRINIT
 ; INICIALIZAR PANTALLA. PONER LA RESOLUCION CORRECTA, 
@@ -27,23 +39,23 @@ SCRINIT
             MOVEM.L D0-D1, -(A7)
             
             ; RESOLUCION
-            MOVE.B #33, D0
-            MOVE.L #SCRWIDTH<<16|SCRHEIGH, D1
-            TRAP #15
+            MOVE.B  #33, D0
+            MOVE.L  #SCRWIDTH<<16|SCRHEIGH, D1
+            TRAP    #15
             
             ; MODO VENTANA
-            MOVE.L #1, D1
-            TRAP #15
+            MOVE.L  #1, D1
+            TRAP    #15
             
             ; LIMPIAR
-            MOVE.B #11, D0
-            MOVE.W #$FF00, D1
-            TRAP #15
+            MOVE.B  #11, D0
+            MOVE.W  #$FF00, D1
+            TRAP    #15
             
             ; INICIALIZAR EL DOBLE BUFFER
-            MOVE.B #92, D0
-            MOVE.B #17, D1
-            TRAP #15
+            MOVE.B  #92, D0
+            MOVE.B  #17, D1
+            TRAP    #15
                         
             MOVEM.L (A7)+,D0-D1
             RTS
@@ -54,63 +66,41 @@ DETECTKB
 ; DETECTA LOS INPUTS DEL TECLADO
 ; INPUT    : NADA
 ; OUTPUT   : NADA
-; MODIFICA : KBW, KBA, KBS, KBD
+; MODIFICA : KBVAL, KBEDGE
 ; ----------------------------------------------------------
 
-            MOVEM.L D0-D1, -(A7)
+            MOVEM.L D0-D3, -(A7)
             
-            ; Comprobar tecla W
-            MOVE.B  #19, D0                 ; Tarea 19: consultar estado de tecla
-            MOVE.L  #TECLA_ARR, D1          ; Tecla a comprobar
+            ; Consultamos el estado de las 4 teclas de movimiento
+            MOVE.L  #(KEYW<<24)|(KEYA<<16)|(KEYS<<8)|(KEYD), D1
+            MOVE.B  #19, D0
             TRAP    #15
-            BTST.L  #0, D1                  ; Bit 0 = 1 significa tecla pulsada
-            BEQ     .W_NOT_PRESSED
-            MOVE.B    #1, KBW               ; Mueve 1 a KBW si detecta la tecla pulsada
-            BRA     .DETECT_A
-.W_NOT_PRESSED
-            MOVE.B    #0, KBW                 ; Si la tecla no esta pulsada, mueve un 0
+            
+            ; Convertimos el resultado al formato deseado
+            CLR.B   D2
+            JSR     .PACK
+            
+            ; Calculamos KBEDGE
+            MOVE.B  (KBVAL), D0
+            NOT.B   D0
+            AND.B   D2, D0
+            MOVE.B  D0, (KBEDGE)
+            
+            ; Guardamos KBVAL
+            MOVE.B  D2, (KBVAL)
             
             
-.DETECT_A
-            ; Comprobar tecla A
-            MOVE.B  #19, D0                 ; Tarea 19: consultar estado de tecla
-            MOVE.L  #TECLA_IZQ, D1          ; Tecla a comprobar
-            TRAP    #15
-            BTST.L  #0, D1                  ; Bit 0 = 1 significa tecla pulsada
-            BEQ     .A_NOT_PRESSED
-            MOVE.B  #1, KBA                 
-            BRA     .DETECT_S
-.A_NOT_PRESSED
-            MOVE.B  #0, KBA
-            
-            
-.DETECT_S   
-            ; Comprobar tecla S
-            MOVE.B  #19, D0                 ; Tarea 19: consultar estado de tecla
-            MOVE.L  #TECLA_ABA, D1          ; Tecla a comprobar
-            TRAP    #15
-            BTST.L  #0, D1                  ; Bit 0 = 1 significa tecla pulsada
-            BEQ     .S_NOT_PRESSED
-            MOVE.B  #1, KBS                 
-            BRA     .DETECT_D
-.S_NOT_PRESSED
-            MOVE.B  #0, KBS
-            
-            
-.DETECT_D
-            ; Comprobar tecla D
-            MOVE.B  #19, D0                 ; Tarea 19: consultar estado de tecla
-            MOVE.L  #TECLA_DER, D1          ; Tecla a comprobar
-            TRAP    #15
-            BTST.L  #0, D1                  ; Bit 0 = 1 significa tecla pulsada
-            BEQ     .D_NOT_PRESSED
-            MOVE.B   #1, KBD                  
-            BRA     .ENDKB
-.D_NOT_PRESSED
-            MOVE.B  #0, KBD
-.ENDKB
-            
-            MOVEM.L (A7)+, D0-D1
+            MOVEM.L (A7)+, D0-D3
+            RTS
+            ; Subrutina para mover los bits de la deteccion del teclado 
+            ; al principio: si las 4 teclas del trap estuvieran pulsadas
+            ; devolveria 111...111. Con .PACK lo convertimos en 1111
+.PACK
+            MOVE.W  #3, D3
+.LOOP
+            LSL.L   #8, D1
+            ROXL.B  #1, D2
+            DBRA.W  D3, .LOOP
             RTS
 
 
