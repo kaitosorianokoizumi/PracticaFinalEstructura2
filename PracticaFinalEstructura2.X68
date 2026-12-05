@@ -60,7 +60,7 @@ FIN_PRUEBA_CUADRO:
     MOVE.W  #100, D3
     MOVE.W  #100, D4
     MOVE.B  #87, D0
-    TRAP    #15
+    TRAP    #15 
 
     ; Esperar antes del siguiente frame para conseguir los FPS indicados
     MOVE.B  #94, D0
@@ -68,7 +68,7 @@ FIN_PRUEBA_CUADRO:
     MOVE.B  #23, D0
     MOVE.B  #WAITTIME, D1
     TRAP    #15
-    ; Volcar buffer oculto a pantalla
+    ; Volcar buffer oculto a la pantalla
     TRAP    #15
 
     BRA     BUCLE_PRINCIPAL
