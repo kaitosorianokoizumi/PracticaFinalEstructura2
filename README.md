@@ -66,12 +66,12 @@ Abre JOC/MAIN.X68. No ensambles los demás archivos por separado.
 
 
 # Referencias
-https://github.com/aburguera/SFIGHTER
-https://github.com/aburguera/YAP
-https://github.com/aburguera/YAR
-https://github.com/JacobEdelen/DragonBallZ-Easy68K/tree/master/WorldTournament
-https://acorn.huininga.nl/pub/projects/CiscOS/_emulators/EASy68Ksource/EASy68K_Help/graphics.htm
-https://www.slynyrd.com/blog/2018/8/19/pixelblog-8-intro-to-animation
-https://gafferongames.com/post/fix_your_timestep/
-https://pillow.readthedocs.io/en/stable/reference/ImageDraw.html
-https://web.cs.wpi.edu/~claypool/courses/frontiers-06/samples/pixel-artist/chapter9.htm
+- https://github.com/aburguera/SFIGHTER
+- https://github.com/aburguera/YAP
+- https://github.com/aburguera/YAR
+- https://github.com/JacobEdelen/DragonBallZ-Easy68K/tree/master/WorldTournament
+- https://acorn.huininga.nl/pub/projects/CiscOS/_emulators/EASy68Ksource/EASy68K_Help/graphics.htm
+- https://www.slynyrd.com/blog/2018/8/19/pixelblog-8-intro-to-animation
+- https://gafferongames.com/post/fix_your_timestep/
+- https://pillow.readthedocs.io/en/stable/reference/ImageDraw.html
+- https://web.cs.wpi.edu/~claypool/courses/frontiers-06/samples/pixel-artist/chapter9.htm
