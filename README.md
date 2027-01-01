@@ -1,14 +1,14 @@
-SUNSET FIGHTER
-Videojuego de lucha, al estilo Street Fighter, programado en ensamblador Motorola 68000 con EASy68K.
-Práctica final de Estructura de Computadores II.
-Curso 2026/2027
+# SUNSET FIGHTER
+> Videojuego de lucha, al estilo Street Fighter, programado en ensamblador Motorola 68000 con EASy68K.
+> Práctica final de Estructura de Computadores II.
+> Curso 2026/2027
 
-Modos de juego
+# Modos de juego
 1. Jugador contra jugador (PvP): combate al mejor de 2 de 60 segundos.
 2. Horda: 100 minions aparecen de uno en uno. Se gana al derrotarlos a todos.
 3. Entrenamiento: el rival no se mueve y recupera su vida.
 
-Controles
+# Controles
 Jugador 1
 - Caminar: A y D
 - Saltar: W
@@ -33,11 +33,11 @@ Jugador 2
 > La bola de energía necesita al menos media barra de energía.
 
 
-Cómo ejecutarlo
+# Ejecución
 Abre JOC/MAIN.X68. No ensambles los demás archivos por separado.
 
 
-Características
+# Características
 - Sprites, rótulos y textos cargados desde un fichero externo.
 - Historial de victorias y récord de la horda guardados en disco.
 - Control del menú con ratón.
@@ -45,7 +45,7 @@ Características
 - Fondo de atardecer animado, salto con gravedad y efectos de sonido.
 
 
-Estructura
+# Estructura
 - MAIN.X68: Inicialización y bucle principal
 - SYSTEM.X68: Pantalla, temporizador, teclado y ratón
 - UTIL.X68, GFX.X68: Dibujo y sprites
@@ -60,6 +60,6 @@ Estructura
 - DATA/, SND/ : Sprites y sonidos
 - TOOLS/generar_recursos.py: Genera los sprites y sonidos (requiere Python y Pillow)
 
-Autores:
+# Autores
     Fatima Azdad Kohkoh
     Kaito Soriano
